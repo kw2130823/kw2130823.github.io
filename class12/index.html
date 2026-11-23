@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>필터 갤러리</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- form으로 감싸면 reset 버튼으로 체크를 한 번에 해제할 수 있음 -->
+  <form class="wrap">
+    <h1>Filter Gallery</h1>
+
+    <!-- 체크박스: .filter, .list 보다 앞에 있어야 ~ 선택자로 제어 가능 -->
+    <input type="checkbox" id="nature" class="chk">
+    <input type="checkbox" id="city" class="chk">
+    <input type="checkbox" id="food" class="chk">
+
+    <!-- 필터 버튼: label의 for 값으로 체크박스와 연결 -->
+    <ul class="filter">
+      <li><button type="reset" class="reset">전체</button></li>
+      <li><label for="nature">자연</label></li>
+      <li><label for="city">도시</label></li>
+      <li><label for="food">음식</label></li>
+    </ul>
+
+    <!-- 리스트 5 x 4 = 20개 -->
+    <ul class="list">
+      <li data-category="nature"><img loading="lazy" width="480" height="360" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=480&h=360&fit=crop&q=70&auto=format" alt="계곡 풍경"><p>자연 01</p></li>
+      <li data-category="city"><img loading="lazy" width="480" height="360" src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=480&h=360&fit=crop&q=70&auto=format" alt="도시 전경"><p>도시 01</p></li>
+      <li data-category="food"><img loading="lazy" width="480" height="360" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=480&h=360&fit=crop&q=70&auto=format" alt="음식"><p>음식 01</p></li>
+      <li data-category="nature"><img loading="lazy" width="480" height="360" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=480&h=360&fit=crop&q=70&auto=format" alt="호수와 산"><p>자연 02</p></li>
+      <li data-category="city"><img loading="lazy" width="480" height="360" src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=480&h=360&fit=crop&q=70&auto=format" alt="뉴욕"><p>도시 02</p></li>
+
+      <li data-category="food"><img loading="lazy" width="480" height="360" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=480&h=360&fit=crop&q=70&auto=format" alt="샐러드 볼"><p>음식 02</p></li>
+      <li data-category="nature"><img loading="lazy" width="480" height="360" src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=480&h=360&fit=crop&q=70&auto=format" alt="안개 낀 숲"><p>자연 03</p></li>
+      <li data-category="city"><img loading="lazy" width="480" height="360" src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=480&h=360&fit=crop&q=70&auto=format" alt="도시 거리"><p>도시 03</p></li>
+      <li data-category="food"><img loading="lazy" width="480" height="360" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=480&h=360&fit=crop&q=70&auto=format" alt="피자"><p>음식 03</p></li>
+      <li data-category="nature"><img loading="lazy" width="480" height="360" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=480&h=360&fit=crop&q=70&auto=format" alt="숲"><p>자연 04</p></li>
+
+      <li data-category="city"><img loading="lazy" width="480" height="360" src="https://images.unsplash.com/photo-1514565131-fce0801e5785?w=480&h=360&fit=crop&q=70&auto=format" alt="도시 야경"><p>도시 04</p></li>
+      <li data-category="food"><img loading="lazy" width="480" height="360" src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=480&h=360&fit=crop&q=70&auto=format" alt="팬케이크"><p>음식 04</p></li>
+      <li data-category="nature"><img loading="lazy" width="480" height="360" src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=480&h=360&fit=crop&q=70&auto=format" alt="폭포"><p>자연 05</p></li>
+      <li data-category="city"><img loading="lazy" width="480" height="360" src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=480&h=360&fit=crop&q=70&auto=format" alt="파리"><p>도시 05</p></li>
+      <li data-category="food"><img loading="lazy" width="480" height="360" src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=480&h=360&fit=crop&q=70&auto=format" alt="샐러드"><p>음식 05</p></li>
+
+      <li data-category="nature"><img loading="lazy" width="480" height="360" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=480&h=360&fit=crop&q=70&auto=format" alt="해변"><p>자연 06</p></li>
+      <li data-category="city"><img loading="lazy" width="480" height="360" src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=480&h=360&fit=crop&q=70&auto=format" alt="런던"><p>도시 06</p></li>
+      <li data-category="food"><img loading="lazy" width="480" height="360" src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=480&h=360&fit=crop&q=70&auto=format" alt="디저트"><p>음식 06</p></li>
+      <li data-category="nature"><img loading="lazy" width="480" height="360" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=480&h=360&fit=crop&q=70&auto=format" alt="별이 뜬 설산"><p>자연 07</p></li>
+      <li data-category="city"><img loading="lazy" width="480" height="360" src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=480&h=360&fit=crop&q=70&auto=format" alt="빌딩 숲"><p>도시 07</p></li>
+    </ul>
+  </form>
+</body>
+</html>
