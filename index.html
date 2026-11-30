@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUSH COFFEE — 지금의 컨디션에 맞는 한 잔</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header">
+  <div class="header-in">
+    <div class="logo-group">
+      <a class="logo" href="#pick">
+        <span class="jump-cup" aria-hidden="true">
+          <span class="cup-icon">☕</span>
+          <span class="cup-shadow"></span>
+        </span>
+        RUSH COFFEE<span>.</span>
+      </a>
+    </div>
+    <div class="ham-menu">
+      <nav class="nav" aria-label="주요 메뉴">
+        <a class="n-pick" href="#pick">PICK</a>
+        <a class="n-match" href="#match">MATCH</a>
+        <a class="n-menu" href="#menu">MENU</a>
+      </nav>
+      <!-- 수업 슬라이드 13-15: 햄버거 토글 버튼 디자인 (호버 시 크로스 모핑) -->
+      <a class="ham-btn" href="#menu" title="전체 메뉴 둘러보기" aria-label="전체 메뉴 바로가기">
+        <span class="line top"></span>
+        <span class="line mid"></span>
+        <span class="line bot"></span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" title="마우스를 올리면 멈춥니다">
+    <span>FOCUS<i>✦</i>SWEET<i>✦</i>REFRESH<i>✦</i>RELAX<i>✦</i>LESS THINKING, MORE RUSH<i>✦</i>지금의 컨디션에 맞는 한 잔<i>✦</i></span>
+    <span>FOCUS<i>✦</i>SWEET<i>✦</i>REFRESH<i>✦</i>RELAX<i>✦</i>LESS THINKING, MORE RUSH<i>✦</i>지금의 컨디션에 맞는 한 잔<i>✦</i></span>
+  </div>
+</div>
+
+<main>
+
+<!-- ===================== 01. PICK ===================== -->
+<section class="page" id="pick">
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <span class="page-no"><b>01</b> PICK</span>
+        <h1 class="title">What do you<br>need <em>now?</em></h1>
+      </div>
+      <p class="sub"><strong>Choose your current state and taste.</strong>지금 상태와 취향을 고르면 딱 맞는 한 잔을 찾아드려요. 고민은 짧게, 3단계면 끝.</p>
+    </div>
+
+    <!-- 수업 슬라이드 23~30: Form Controls 실습 (select, range, text) 바 -->
+    <div class="survey-bar">
+      <div class="survey-bar-title">
+        <span>⚡ QUICK CUSTOM</span>
+        <small style="color:var(--mute);font-weight:600;">| 수업 실습 폼 요소 연동</small>
+      </div>
+      <div class="survey-inputs">
+        <label class="survey-item">
+          <span>사이즈(select)</span>
+          <select class="survey-select">
+            <option value="regular" selected>Regular (16oz)</option>
+            <option value="large">Large (24oz)</option>
+            <option value="rush">RUSH Giant (32oz)</option>
+          </select>
+        </label>
+        <label class="survey-item">
+          <span>얼음량(range)</span>
+          <input type="range" class="survey-range" min="0" max="100" value="70">
+        </label>
+        <label class="survey-item">
+          <span>요청사항(text)</span>
+          <input type="text" class="survey-text" placeholder="예: 시럽 반만, 샷추가">
+        </label>
+      </div>
+    </div>
+
+    <div class="hero">
+      <img src="images/hero_coffee.jpg" alt="얼음 위로 튀어오르는 아이스 아메리카노">
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+          <text><textPath href="#circ" textLength="485">PICK YOUR RUSH ✦ 3 STEPS ✦ 10 SECONDS ✦</textPath></text>
+        </svg>
+        <b>↓</b>
+      </div>
+      <div class="hero-tag"><small>RUSH COFFEE DRINK FINDER</small><b>3 STEPS · 10 SEC</b></div>
+    </div>
+
+    <form id="pick-form">
+      <!-- STEP 01 : 현재 상태 -->
+      <div class="q" id="q1">
+        <div class="q-head">
+          <span class="q-num">STEP 01</span>
+          <h2 class="q-title">지금 어떤 상태인가요?</h2>
+          <span class="q-en">YOUR CONDITION</span>
+        </div>
+        <div class="opts">
+          <input class="vh" type="radio" name="q1" id="q1-focus">
+          <label class="opt" for="q1-focus">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>
+            <i class="opt-txt"><b>FOCUS</b><span>집중이 필요해요</span></i>
+          </label>
+          <input class="vh" type="radio" name="q1" id="q1-sweet">
+          <label class="opt" for="q1-sweet">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M12 15v7"/><path d="M9 9a3 3 0 0 1 6 0"/></svg>
+            <i class="opt-txt"><b>SWEET</b><span>당이 떨어졌어요</span></i>
+          </label>
+          <input class="vh" type="radio" name="q1" id="q1-refresh">
+          <label class="opt" for="q1-refresh">
+            <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M5 19l2.8-2.8M16.2 7.8L19 5"/></svg>
+            <i class="opt-txt"><b>REFRESH</b><span>기분 전환이 필요해요</span></i>
+          </label>
+          <input class="vh" type="radio" name="q1" id="q1-relax">
+          <label class="opt" for="q1-relax">
+            <svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+            <i class="opt-txt"><b>RELAX</b><span>잠깐 쉬고 싶어요</span></i>
+          </label>
+        </div>
+      </div>
+
+      <!-- STEP 02 : 카페인 강도 -->
+      <div class="q" id="q2">
+        <div class="q-head">
+          <span class="q-num">STEP 02</span>
+          <h2 class="q-title">카페인은 어느 정도로?</h2>
+          <span class="q-en">CAFFEINE LEVEL</span>
+        </div>
+        <div class="opts three">
+          <input class="vh" type="radio" name="q2" id="q2-strong">
+          <label class="opt" for="q2-strong">
+            <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+            <i class="opt-txt"><b>STRONG</b><span>진하게, 확실하게</span></i>
+          </label>
+          <input class="vh" type="radio" name="q2" id="q2-light">
+          <label class="opt" for="q2-light">
+            <svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>
+            <i class="opt-txt"><b>LIGHT</b><span>가볍게, 부담 없이</span></i>
+          </label>
+          <input class="vh" type="radio" name="q2" id="q2-zero">
+          <label class="opt" for="q2-zero">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+            <i class="opt-txt"><b>CAFFEINE FREE</b><span>카페인 없이</span></i>
+          </label>
+        </div>
+      </div>
+
+      <!-- STEP 03 : 온도 -->
+      <div class="q" id="q3">
+        <div class="q-head">
+          <span class="q-num">STEP 03</span>
+          <h2 class="q-title">시원하게? 따뜻하게?</h2>
+          <span class="q-en">TEMPERATURE</span>
+        </div>
+        <div class="opts two">
+          <input class="vh" type="radio" name="q3" id="t-iced">
+          <label class="opt" for="t-iced">
+            <svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>
+            <i class="opt-txt"><b>ICED</b><span>얼음 가득, 시원하게</span></i>
+          </label>
+          <input class="vh" type="radio" name="q3" id="t-hot">
+          <label class="opt" for="t-hot">
+            <svg viewBox="0 0 24 24"><path d="M8 2.5c0 1.5 1.5 1.5 1.5 3S8 7 8 8.5M13 2.5c0 1.5 1.5 1.5 1.5 3S13 7 13 8.5"/><path d="M3.5 11.5h14v3a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6z"/><path d="M17.5 12.5h1.5a2.5 2.5 0 0 1 0 5h-1.8"/></svg>
+            <i class="opt-txt"><b>HOT</b><span>따뜻하게, 천천히</span></i>
+          </label>
+        </div>
+      </div>
+
+      <!-- 진행 바 + START -->
+      <div class="start-bar">
+        <div class="segs">
+          <div class="seg1">STATE</div>
+          <div class="seg2">CAFFEINE</div>
+          <div class="seg3">TEMP</div>
+        </div>
+        <button class="reset" type="reset">RESET</button>
+        <a class="start" href="#match"><span class="wait">SELECT 3 STEPS</span><span class="go">START →</span></a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== 02. MATCH ===================== -->
+<section class="page" id="match">
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <span class="page-no"><b>02</b> MATCH</span>
+        <h1 class="title">Your<br><em>match</em></h1>
+      </div>
+      <p class="sub"><strong>A drink selected for your current state.</strong>지금 당신의 컨디션에 맞춰 고른 한 잔이에요.</p>
+    </div>
+
+    <div class="state-bar">
+      <span>YOUR STATE</span>
+      <b class="s s-focus">FOCUS</b><b class="s s-sweet">SWEET</b><b class="s s-refresh">REFRESH</b><b class="s s-relax">RELAX</b>
+      <b class="s s-strong">STRONG</b><b class="s s-light">LIGHT</b><b class="s s-zero">CAFFEINE FREE</b>
+      <b class="s s-iced">ICED</b><b class="s s-hot">HOT</b>
+    </div>
+
+    <!-- 선택 전 -->
+    <div class="match-empty">
+      <p class="eyebrow">NO PICK YET</p>
+      <h2>아직 고른 상태가 없어요</h2>
+      <p>PICK에서 지금 상태와 카페인 강도를 선택하면 맞춤 메뉴를 추천해드려요.</p>
+      <a class="btn dark" href="#pick">GO TO PICK →</a>
+    </div>
+
+    <!-- FOCUS × STRONG -->
+    <article class="result" id="r-focus-strong">
+      <div class="result-media"><img src="images/americano.jpg" alt="더블샷 아메리카노"><span class="stamp">YOUR<br>MATCH</span></div>
+      <div class="result-info">
+        <p class="eyebrow">RECOMMENDED DRINK</p>
+        <h2 class="drink-name">Double Shot<br>Americano</h2>
+        <p class="drink-kr">더블샷 아메리카노 <span class="temp"><b class="t-iced">ICED</b><b class="t-hot">HOT</b></span></p>
+        <p class="why"><strong>WHY?</strong>집중은 필요한데 카페인은 확실하게! 투샷의 묵직한 한 잔으로 흐릿한 머리를 단숨에 깨워요.</p>
+        <div class="gauges">
+          <div class="gauge" style="--lv:5"><span>CAFFEINE</span><i></i><em>5/5</em></div>
+          <div class="gauge hot" style="--lv:0"><span>SWEETNESS</span><i></i><em>0/5</em></div>
+        </div>
+        <div class="btns"><a class="btn dark" href="#d-double-americano">VIEW MENU</a><a class="btn line" href="#pick">RETRY</a></div>
+      </div>
+      <div class="also">
+        <p class="eyebrow">ALSO GOOD FOR YOU</p>
+        <div class="also-grid">
+          <a class="mini" href="#d-espresso-tonic"><img src="images/espresso_tonic.jpg" alt=""><span><small>COFFEE</small>Espresso Tonic</span></a>
+          <a class="mini" href="#d-coldbrew"><img src="images/coldbrew.jpg" alt=""><span><small>COLD BREW</small>Cold Brew</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- FOCUS × LIGHT -->
+    <article class="result" id="r-focus-light">
+      <div class="result-media"><img src="images/coldbrew.jpg" alt="콜드브루"><span class="stamp">YOUR<br>MATCH</span></div>
+      <div class="result-info">
+        <p class="eyebrow">RECOMMENDED DRINK</p>
+        <h2 class="drink-name">Cold<br>Brew</h2>
+        <p class="drink-kr">콜드브루 <span class="temp only">ICED ONLY</span></p>
+        <p class="why"><strong>WHY?</strong>급하게 깨우기보다 오래 집중하고 싶은 당신에게. 쓴맛 없이 깔끔하게 긴 하루를 버티게 해줘요.</p>
+        <p class="iced-note">* 이 메뉴는 ICED로만 제공돼요.</p>
+        <div class="gauges">
+          <div class="gauge" style="--lv:3"><span>CAFFEINE</span><i></i><em>3/5</em></div>
+          <div class="gauge hot" style="--lv:0"><span>SWEETNESS</span><i></i><em>0/5</em></div>
+        </div>
+        <div class="btns"><a class="btn dark" href="#d-coldbrew">VIEW MENU</a><a class="btn line" href="#pick">RETRY</a></div>
+      </div>
+      <div class="also">
+        <p class="eyebrow">ALSO GOOD FOR YOU</p>
+        <div class="also-grid">
+          <a class="mini" href="#d-americano"><img src="images/americano.jpg" alt=""><span><small>COFFEE</small>Rush Americano</span></a>
+          <a class="mini" href="#d-earlgrey"><img src="images/tea.jpg" alt=""><span><small>TEA</small>Earl Grey</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- FOCUS × ZERO -->
+    <article class="result" id="r-focus-zero">
+      <div class="result-media"><img src="images/americano.jpg" alt="디카페인 롱블랙"><span class="stamp">YOUR<br>MATCH</span></div>
+      <div class="result-info">
+        <p class="eyebrow">RECOMMENDED DRINK</p>
+        <h2 class="drink-name">Decaf<br>Long Black</h2>
+        <p class="drink-kr">디카페인 롱블랙 <span class="temp"><b class="t-iced">ICED</b><b class="t-hot">HOT</b></span></p>
+        <p class="why"><strong>WHY?</strong>커피 맛은 포기할 수 없지만 카페인은 부담될 때. 익숙한 커피 향으로 집중 모드만 켜요.</p>
+        <div class="gauges">
+          <div class="gauge" style="--lv:0"><span>CAFFEINE</span><i></i><em>DECAF</em></div>
+          <div class="gauge hot" style="--lv:0"><span>SWEETNESS</span><i></i><em>0/5</em></div>
+        </div>
+        <div class="btns"><a class="btn dark" href="#d-decaf">VIEW MENU</a><a class="btn line" href="#pick">RETRY</a></div>
+      </div>
+      <div class="also">
+        <p class="eyebrow">ALSO GOOD FOR YOU</p>
+        <div class="also-grid">
+          <a class="mini" href="#d-chamomile"><img src="images/tea.jpg" alt=""><span><small>TEA</small>Chamomile Blend</span></a>
+          <a class="mini" href="#d-grapefruit"><img src="images/grapefruit_ade.jpg" alt=""><span><small>NON-COFFEE</small>Grapefruit Ade</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- SWEET × STRONG -->
+    <article class="result" id="r-sweet-strong">
+      <div class="result-media"><img src="images/latte.jpg" alt="더블 카라멜 라떼"><span class="stamp">YOUR<br>MATCH</span></div>
+      <div class="result-info">
+        <p class="eyebrow">RECOMMENDED DRINK</p>
+        <h2 class="drink-name">Double<br>Caramel Latte</h2>
+        <p class="drink-kr">더블 카라멜 라떼 <span class="temp"><b class="t-iced">ICED</b><b class="t-hot">HOT</b></span></p>
+        <p class="why"><strong>WHY?</strong>당도 카페인도 둘 다 필요한 날. 에스프레소 투샷과 카라멜 두 배로 확실하게 충전해요.</p>
+        <div class="gauges">
+          <div class="gauge" style="--lv:4"><span>CAFFEINE</span><i></i><em>4/5</em></div>
+          <div class="gauge hot" style="--lv:5"><span>SWEETNESS</span><i></i><em>5/5</em></div>
+        </div>
+        <div class="btns"><a class="btn dark" href="#d-caramel">VIEW MENU</a><a class="btn line" href="#pick">RETRY</a></div>
+      </div>
+      <div class="also">
+        <p class="eyebrow">ALSO GOOD FOR YOU</p>
+        <div class="also-grid">
+          <a class="mini" href="#d-vanilla"><img src="images/latte.jpg" alt=""><span><small>LATTE</small>Vanilla Latte</span></a>
+          <a class="mini" href="#d-cheesecake"><img src="images/cheesecake.jpg" alt=""><span><small>DESSERT</small>Basque Cheesecake</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- SWEET × LIGHT -->
+    <article class="result" id="r-sweet-light">
+      <div class="result-media"><img src="images/latte.jpg" alt="바닐라 라떼"><span class="stamp">YOUR<br>MATCH</span></div>
+      <div class="result-info">
+        <p class="eyebrow">RECOMMENDED DRINK</p>
+        <h2 class="drink-name">Vanilla<br>Latte</h2>
+        <p class="drink-kr">바닐라 라떼 <span class="temp"><b class="t-iced">ICED</b><b class="t-hot">HOT</b></span></p>
+        <p class="why"><strong>WHY?</strong>부담 없이 달콤하게. 은은한 바닐라와 부드러운 우유가 가볍게 기분을 끌어올려줘요.</p>
+        <div class="gauges">
+          <div class="gauge" style="--lv:2"><span>CAFFEINE</span><i></i><em>2/5</em></div>
+          <div class="gauge hot" style="--lv:3"><span>SWEETNESS</span><i></i><em>3/5</em></div>
+        </div>
+        <div class="btns"><a class="btn dark" href="#d-vanilla">VIEW MENU</a><a class="btn line" href="#pick">RETRY</a></div>
+      </div>
+      <div class="also">
+        <p class="eyebrow">ALSO GOOD FOR YOU</p>
+        <div class="also-grid">
+          <a class="mini" href="#d-hojicha"><img src="images/latte.jpg" alt=""><span><small>LATTE</small>Hojicha Latte</span></a>
+          <a class="mini" href="#d-saltbread"><img src="images/saltbread.jpg" alt=""><span><small>DESSERT</small>Salt Bread</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- SWEET × ZERO -->
+    <article class="result" id="r-sweet-zero">
+      <div class="result-media"><img src="images/chocolate.jpg" alt="다크 초콜릿"><span class="stamp">YOUR<br>MATCH</span></div>
+      <div class="result-info">
+        <p class="eyebrow">RECOMMENDED DRINK</p>
+        <h2 class="drink-name">Dark<br>Chocolate</h2>
+        <p class="drink-kr">다크 초콜릿 <span class="temp"><b class="t-iced">ICED</b><b class="t-hot">HOT</b></span></p>
+        <p class="why"><strong>WHY?</strong>카페인 없이 당만 확실하게! 진한 카카오가 지친 몸에 바로 에너지를 채워줘요.</p>
+        <div class="gauges">
+          <div class="gauge" style="--lv:0"><span>CAFFEINE</span><i></i><em>0/5</em></div>
+          <div class="gauge hot" style="--lv:4"><span>SWEETNESS</span><i></i><em>4/5</em></div>
+        </div>
+        <div class="btns"><a class="btn dark" href="#d-chocolate">VIEW MENU</a><a class="btn line" href="#pick">RETRY</a></div>
+      </div>
+      <div class="also">
+        <p class="eyebrow">ALSO GOOD FOR YOU</p>
+        <div class="also-grid">
+          <a class="mini" href="#d-strawberry"><img src="images/smoothie.jpg" alt=""><span><small>SMOOTHIE</small>Strawberry Yogurt</span></a>
+          <a class="mini" href="#d-cheesecake"><img src="images/cheesecake.jpg" alt=""><span><small>DESSERT</small>Basque Cheesecake</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- REFRESH × STRONG -->
+    <article class="result" id="r-refresh-strong">
+      <div class="result-media"><img src="images/espresso_tonic.jpg" alt="에스프레소 토닉"><span class="stamp">YOUR<br>MATCH</span></div>
+      <div class="result-info">
+        <p class="eyebrow">RECOMMENDED DRINK</p>
+        <h2 class="drink-name">Espresso<br>Tonic</h2>
+        <p class="drink-kr">에스프레소 토닉 <span class="temp only">ICED ONLY</span></p>
+        <p class="why"><strong>WHY?</strong>기분 전환과 각성을 한 번에. 톡 쏘는 탄산 위 에스프레소가 정신을 번쩍 들게 해요.</p>
+        <p class="iced-note">* 이 메뉴는 ICED로만 제공돼요.</p>
+        <div class="gauges">
+          <div class="gauge" style="--lv:4"><span>CAFFEINE</span><i></i><em>4/5</em></div>
+          <div class="gauge hot" style="--lv:2"><span>SWEETNESS</span><i></i><em>2/5</em></div>
+        </div>
+        <div class="btns"><a class="btn dark" href="#d-espresso-tonic">VIEW MENU</a><a class="btn line" href="#pick">RETRY</a></div>
+      </div>
+      <div class="also">
+        <p class="eyebrow">ALSO GOOD FOR YOU</p>
+        <div class="also-grid">
+          <a class="mini" href="#d-double-americano"><img src="images/americano.jpg" alt=""><span><small>COFFEE</small>Double Shot Americano</span></a>
+          <a class="mini" href="#d-citrus-cb"><img src="images/espresso_tonic.jpg" alt=""><span><small>COLD BREW</small>Citrus Cold Brew</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- REFRESH × LIGHT -->
+    <article class="result" id="r-refresh-light">
+      <div class="result-media"><img src="images/espresso_tonic.jpg" alt="시트러스 콜드브루"><span class="stamp">YOUR<br>MATCH</span></div>
+      <div class="result-info">
+        <p class="eyebrow">RECOMMENDED DRINK</p>
+        <h2 class="drink-name">Citrus<br>Cold Brew</h2>
+        <p class="drink-kr">시트러스 콜드브루 <span class="temp only">ICED ONLY</span></p>
+        <p class="why"><strong>WHY?</strong>가볍게 기분만 바꾸고 싶을 때. 상큼한 시트러스 향이 커피를 산뜻하게 바꿔줘요.</p>
+        <p class="iced-note">* 이 메뉴는 ICED로만 제공돼요.</p>
+        <div class="gauges">
+          <div class="gauge" style="--lv:2"><span>CAFFEINE</span><i></i><em>2/5</em></div>
+          <div class="gauge hot" style="--lv:2"><span>SWEETNESS</span><i></i><em>2/5</em></div>
+        </div>
+        <div class="btns"><a class="btn dark" href="#d-citrus-cb">VIEW MENU</a><a class="btn line" href="#pick">RETRY</a></div>
+      </div>
+      <div class="also">
+        <p class="eyebrow">ALSO GOOD FOR YOU</p>
+        <div class="also-grid">
+          <a class="mini" href="#d-espresso-tonic"><img src="images/espresso_tonic.jpg" alt=""><span><small>COFFEE</small>Espresso Tonic</span></a>
+          <a class="mini" href="#d-grapefruit"><img src="images/grapefruit_ade.jpg" alt=""><span><small>NON-COFFEE</small>Grapefruit Ade</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- REFRESH × ZERO -->
+    <article class="result" id="r-refresh-zero">
+      <div class="result-media"><img src="images/grapefruit_ade.jpg" alt="자몽 에이드"><span class="stamp">YOUR<br>MATCH</span></div>
+      <div class="result-info">
+        <p class="eyebrow">RECOMMENDED DRINK</p>
+        <h2 class="drink-name">Grapefruit<br>Ade</h2>
+        <p class="drink-kr">자몽 에이드 <span class="temp only">ICED ONLY</span></p>
+        <p class="why"><strong>WHY?</strong>카페인 없이 시원하게 리셋! 쌉싸름한 자몽과 탄산이 답답한 기분을 날려줘요.</p>
+        <p class="iced-note">* 이 메뉴는 ICED로만 제공돼요.</p>
+        <div class="gauges">
+          <div class="gauge" style="--lv:0"><span>CAFFEINE</span><i></i><em>0/5</em></div>
+          <div class="gauge hot" style="--lv:3"><span>SWEETNESS</span><i></i><em>3/5</em></div>
+        </div>
+        <div class="btns"><a class="btn dark" href="#d-grapefruit">VIEW MENU</a><a class="btn line" href="#pick">RETRY</a></div>
+      </div>
+      <div class="also">
+        <p class="eyebrow">ALSO GOOD FOR YOU</p>
+        <div class="also-grid">
+          <a class="mini" href="#d-strawberry"><img src="images/smoothie.jpg" alt=""><span><small>SMOOTHIE</small>Strawberry Yogurt</span></a>
+          <a class="mini" href="#d-chamomile"><img src="images/tea.jpg" alt=""><span><small>TEA</small>Chamomile Blend</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- RELAX × STRONG -->
+    <article class="result" id="r-relax-strong">
+      <div class="result-media"><img src="images/latte.jpg" alt="플랫화이트"><span class="stamp">YOUR<br>MATCH</span></div>
+      <div class="result-info">
+        <p class="eyebrow">RECOMMENDED DRINK</p>
+        <h2 class="drink-name">Flat<br>White</h2>
+        <p class="drink-kr">플랫화이트 <span class="temp"><b class="t-iced">ICED</b><b class="t-hot">HOT</b></span></p>
+        <p class="why"><strong>WHY?</strong>쉬고 싶지만 커피는 진하게. 벨벳 같은 우유 거품이 진한 샷을 포근하게 감싸줘요.</p>
+        <div class="gauges">
+          <div class="gauge" style="--lv:4"><span>CAFFEINE</span><i></i><em>4/5</em></div>
+          <div class="gauge hot" style="--lv:1"><span>SWEETNESS</span><i></i><em>1/5</em></div>
+        </div>
+        <div class="btns"><a class="btn dark" href="#d-flat-white">VIEW MENU</a><a class="btn line" href="#pick">RETRY</a></div>
+      </div>
+      <div class="also">
+        <p class="eyebrow">ALSO GOOD FOR YOU</p>
+        <div class="also-grid">
+          <a class="mini" href="#d-oat-cb"><img src="images/latte.jpg" alt=""><span><small>COLD BREW</small>Oat Cold Brew</span></a>
+          <a class="mini" href="#d-saltbread"><img src="images/saltbread.jpg" alt=""><span><small>DESSERT</small>Salt Bread</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- RELAX × LIGHT -->
+    <article class="result" id="r-relax-light">
+      <div class="result-media"><img src="images/latte.jpg" alt="호지차 라떼"><span class="stamp">YOUR<br>MATCH</span></div>
+      <div class="result-info">
+        <p class="eyebrow">RECOMMENDED DRINK</p>
+        <h2 class="drink-name">Hojicha<br>Latte</h2>
+        <p class="drink-kr">호지차 라떼 <span class="temp"><b class="t-iced">ICED</b><b class="t-hot">HOT</b></span></p>
+        <p class="why"><strong>WHY?</strong>잠깐 숨 돌리는 시간엔 구수하게. 적은 카페인으로 편안하게 쉬어가요.</p>
+        <div class="gauges">
+          <div class="gauge" style="--lv:1"><span>CAFFEINE</span><i></i><em>1/5</em></div>
+          <div class="gauge hot" style="--lv:2"><span>SWEETNESS</span><i></i><em>2/5</em></div>
+        </div>
+        <div class="btns"><a class="btn dark" href="#d-hojicha">VIEW MENU</a><a class="btn line" href="#pick">RETRY</a></div>
+      </div>
+      <div class="also">
+        <p class="eyebrow">ALSO GOOD FOR YOU</p>
+        <div class="also-grid">
+          <a class="mini" href="#d-earlgrey"><img src="images/tea.jpg" alt=""><span><small>TEA</small>Earl Grey</span></a>
+          <a class="mini" href="#d-oat-cb"><img src="images/latte.jpg" alt=""><span><small>COLD BREW</small>Oat Cold Brew</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- RELAX × ZERO -->
+    <article class="result" id="r-relax-zero">
+      <div class="result-media"><img src="images/tea.jpg" alt="캐모마일 블렌드"><span class="stamp">YOUR<br>MATCH</span></div>
+      <div class="result-info">
+        <p class="eyebrow">RECOMMENDED DRINK</p>
+        <h2 class="drink-name">Chamomile<br>Blend</h2>
+        <p class="drink-kr">캐모마일 블렌드 <span class="temp"><b class="t-iced">ICED</b><b class="t-hot">HOT</b></span></p>
+        <p class="why"><strong>WHY?</strong>오늘은 완전히 쉬어도 괜찮아요. 카페인 제로 허브티로 긴장을 천천히 풀어요.</p>
+        <div class="gauges">
+          <div class="gauge" style="--lv:0"><span>CAFFEINE</span><i></i><em>0/5</em></div>
+          <div class="gauge hot" style="--lv:0"><span>SWEETNESS</span><i></i><em>0/5</em></div>
+        </div>
+        <div class="btns"><a class="btn dark" href="#d-chamomile">VIEW MENU</a><a class="btn line" href="#pick">RETRY</a></div>
+      </div>
+      <div class="also">
+        <p class="eyebrow">ALSO GOOD FOR YOU</p>
+        <div class="also-grid">
+          <a class="mini" href="#d-decaf"><img src="images/americano.jpg" alt=""><span><small>COFFEE</small>Decaf Long Black</span></a>
+          <a class="mini" href="#d-saltbread"><img src="images/saltbread.jpg" alt=""><span><small>DESSERT</small>Salt Bread</span></a>
+        </div>
+      </div>
+    </article>
+
+    <a class="btn dark wide" href="#menu">SEE FULL MENU →</a>
+  </div>
+</section>
+
+<!-- ===================== 03. MENU ===================== -->
+<section class="page" id="menu">
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <span class="page-no"><b>03</b> MENU</span>
+        <h1 class="title">Find your<br><em>menu</em></h1>
+      </div>
+      <p class="sub"><strong>Explore the full RUSH COFFEE menu.</strong>커피부터 논커피, 스무디, 디저트까지 러쉬커피의 전체 메뉴를 둘러보세요.</p>
+    </div>
+
+    <div class="filters">
+      <input class="vh" type="radio" name="cat" id="c-all" checked><label class="chip" for="c-all">ALL</label>
+      <input class="vh" type="radio" name="cat" id="c-coffee"><label class="chip" for="c-coffee">COFFEE</label>
+      <input class="vh" type="radio" name="cat" id="c-latte"><label class="chip" for="c-latte">LATTE</label>
+      <input class="vh" type="radio" name="cat" id="c-coldbrew"><label class="chip" for="c-coldbrew">COLD BREW</label>
+      <input class="vh" type="radio" name="cat" id="c-noncoffee"><label class="chip" for="c-noncoffee">NON-COFFEE</label>
+      <input class="vh" type="radio" name="cat" id="c-tea"><label class="chip" for="c-tea">TEA</label>
+      <input class="vh" type="radio" name="cat" id="c-smoothie"><label class="chip" for="c-smoothie">SMOOTHIE</label>
+      <input class="vh" type="radio" name="cat" id="c-dessert"><label class="chip" for="c-dessert">DESSERT</label>
+    </div>
+
+    <div class="grid">
+      <!-- COFFEE -->
+      <a class="card coffee" id="m-double-americano" href="#d-double-americano">
+        <div class="card-img"><img src="images/americano.jpg" alt="더블샷 아메리카노"><span class="tag">BEST</span><span class="match-badge">YOUR MATCH</span></div>
+        <div class="card-body"><small>COFFEE</small><h3>Double Shot Americano</h3><p>더블샷 아메리카노</p><div class="price"><span>4,000원</span><span>→</span></div></div>
+      </a>
+      <a class="card coffee" id="m-americano" href="#d-americano">
+        <div class="card-img"><img src="images/americano.jpg" alt="러쉬 아메리카노"><span class="match-badge">YOUR MATCH</span></div>
+        <div class="card-body"><small>COFFEE</small><h3>Rush Americano</h3><p>러쉬 아메리카노</p><div class="price"><span>3,000원</span><span>→</span></div></div>
+      </a>
+      <a class="card coffee" id="m-espresso-tonic" href="#d-espresso-tonic">
+        <div class="card-img"><img src="images/espresso_tonic.jpg" alt="에스프레소 토닉"><span class="tag">NEW</span><span class="match-badge">YOUR MATCH</span></div>
+        <div class="card-body"><small>COFFEE</small><h3>Espresso Tonic</h3><p>에스프레소 토닉</p><div class="price"><span>4,800원</span><span>→</span></div></div>
+      </a>
+      <a class="card coffee" id="m-decaf" href="#d-decaf">
+        <div class="card-img"><img src="images/americano.jpg" alt="디카페인 롱블랙"><span class="tag zero">DECAF</span><span class="match-badge">YOUR MATCH</span></div>
+        <div class="card-body"><small>COFFEE</small><h3>Decaf Long Black</h3><p>디카페인 롱블랙</p><div class="price"><span>3,800원</span><span>→</span></div></div>
+      </a>
+      <!-- LATTE -->
+      <a class="card latte" id="m-flat-white" href="#d-flat-white">
+        <div class="card-img"><img src="images/latte.jpg" alt="플랫화이트"><span class="match-badge">YOUR MATCH</span></div>
+        <div class="card-body"><small>LATTE</small><h3>Flat White</h3><p>플랫화이트</p><div class="price"><span>4,500원</span><span>→</span></div></div>
+      </a>
+      <a class="card latte" id="m-vanilla" href="#d-vanilla">
+        <div class="card-img"><img src="images/latte.jpg" alt="바닐라 라떼"><span class="tag">BEST</span><span class="match-badge">YOUR MATCH</span></div>
+        <div class="card-body"><small>LATTE</small><h3>Vanilla Latte</h3><p>바닐라 라떼</p><div class="price"><span>4,500원</span><span>→</span></div></div>
+      </a>
+      <a class="card latte" id="m-caramel" href="#d-caramel">
+        <div class="card-img"><img src="images/latte.jpg" alt="더블 카라멜 라떼"><span class="match-badge">YOUR MATCH</span></div>
+        <div class="card-body"><small>LATTE</small><h3>Double Caramel Latte</h3><p>더블 카라멜 라떼</p><div class="price"><span>5,000원</span><span>→</span></div></div>
+      </a>
+      <a class="card latte tea" id="m-hojicha" href="#d-hojicha">
+        <div class="card-img"><img src="images/latte.jpg" alt="호지차 라떼"><span class="match-badge">YOUR MATCH</span></div>
+        <div class="card-body"><small>LATTE · TEA</small><h3>Hojicha Latte</h3><p>호지차 라떼</p><div class="price"><span>4,800원</span><span>→</span></div></div>
+      </a>
+      <!-- COLD BREW -->
+      <a class="card coldbrew" id="m-coldbrew" href="#d-coldbrew">
+        <div class="card-img"><img src="images/coldbrew.jpg" alt="콜드브루"><span class="match-badge">YOUR MATCH</span></div>
+        <div class="card-body"><small>COLD BREW</small><h3>Cold Brew</h3><p>콜드브루</p><div class="price"><span>4,200원</span><span>→</span></div></div>
+      </a>
+      <a class="card coldbrew" id="m-citrus-cb" href="#d-citrus-cb">
+        <div class="card-img"><img src="images/espresso_tonic.jpg" alt="시트러스 콜드브루"><span class="tag">NEW</span><span class="match-badge">YOUR MATCH</span></div>
+        <div class="card-body"><small>COLD BREW</small><h3>Citrus Cold Brew</h3><p>시트러스 콜드브루</p><div class="price"><span>4,900원</span><span>→</span></div></div>
+      </a>
+      <a class="card coldbrew latte" id="m-oat-cb" href="#d-oat-cb">
+        <div class="card-img"><img src="images/latte.jpg" alt="오트 콜드브루"><span class="match-badge">YOUR MATCH</span></div>
+        <div class="card-body"><small>COLD BREW</small><h3>Oat Cold Brew</h3><p>오트 콜드브루</p><div class="price"><span>5,200원</span><span>→</span></div></div>
+      </a>
+      <!-- NON-COFFEE -->
+      <a class="card noncoffee" id="m-chocolate" href="#d-chocolate">
+        <div class="card-img"><img src="images/chocolate.jpg" alt="다크 초콜릿"><span class="tag zero">CAFFEINE FREE</span><span class="match-badge">YOUR MATCH</span></div>
+        <div class="card-body"><small>NON-COFFEE</small><h3>Dark Chocolate</h3><p>다크 초콜릿</p><div class="price"><span>4,500원</span><span>→</span></div></div>
+      </a>
+      <a class="card noncoffee" id="m-grapefruit" href="#d-grapefruit">
+        <div class="card-img"><img src="images/grapefruit_ade.jpg" alt="자몽 에이드"><span class="tag zero">CAFFEINE FREE</span><span class="match-badge">YOUR MATCH</span></div>
+        <div class="card-body"><small>NON-COFFEE</small><h3>Grapefruit Ade</h3><p>자몽 에이드</p><div class="price"><span>4,800원</span><span>→</span></div></div>
+      </a>
+      <!-- TEA -->
+      <a class="card tea noncoffee" id="m-chamomile" href="#d-chamomile">
+        <div class="card-img"><img src="images/tea.jpg" alt="캐모마일 블렌드"><span class="tag zero">CAFFEINE FREE</span><span class="match-badge">YOUR MATCH</span></div>
+        <div class="card-body"><small>TEA</small><h3>Chamomile Blend</h3><p>캐모마일 블렌드</p><div class="price"><span>4,000원</span><span>→</span></div></div>
+      </a>
+      <a class="card tea" id="m-earlgrey" href="#d-earlgrey">
+        <div class="card-img"><img src="images/tea.jpg" alt="얼그레이 티"><span class="match-badge">YOUR MATCH</span></div>
+        <div class="card-body"><small>TEA</small><h3>Earl Grey</h3><p>얼그레이 티</p><div class="price"><span>4,000원</span><span>→</span></div></div>
+      </a>
+      <!-- SMOOTHIE -->
+      <a class="card smoothie noncoffee" id="m-strawberry" href="#d-strawberry">
+        <div class="card-img"><img src="images/smoothie.jpg" alt="딸기 요거트 스무디"><span class="tag zero">CAFFEINE FREE</span><span class="match-badge">YOUR MATCH</span></div>
+        <div class="card-body"><small>SMOOTHIE</small><h3>Strawberry Yogurt Smoothie</h3><p>딸기 요거트 스무디</p><div class="price"><span>5,500원</span><span>→</span></div></div>
+      </a>
+      <!-- DESSERT -->
+      <a class="card dessert" id="m-cheesecake" href="#d-cheesecake">
+        <div class="card-img"><img src="images/cheesecake.jpg" alt="바스크 치즈케이크"><span class="tag">BEST</span></div>
+        <div class="card-body"><small>DESSERT</small><h3>Basque Cheesecake</h3><p>바스크 치즈케이크</p><div class="price"><span>6,500원</span><span>→</span></div></div>
+      </a>
+      <a class="card dessert" id="m-saltbread" href="#d-saltbread">
+        <div class="card-img"><img src="images/saltbread.jpg" alt="소금빵"></div>
+        <div class="card-body"><small>DESSERT</small><h3>Salt Bread</h3><p>소금빵</p><div class="price"><span>3,500원</span><span>→</span></div></div>
+      </a>
+    </div>
+
+    <a class="btn dark wide" href="#store">STORE FINDER →</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== 상세페이지 (모달) ===================== -->
+
+<section class="modal" id="d-double-americano" aria-label="더블샷 아메리카노 상세">
+  <a class="backdrop" href="#m-double-americano" aria-label="닫기"></a>
+  <div class="panel">
+    <a class="close" href="#m-double-americano" aria-label="닫기">✕</a>
+    <div class="panel-img"><img src="images/americano.jpg" alt="더블샷 아메리카노"></div>
+    <div class="panel-info">
+      <p class="eyebrow">COFFEE · SIGNATURE</p>
+      <h2>Double Shot Americano</h2>
+      <p class="kr">더블샷 아메리카노</p>
+      <p class="desc">러쉬 시그니처 블렌드에 에스프레소 샷을 하나 더. 묵직한 바디와 쌉싸름한 피니시로 흐릿한 머리를 가장 빠르게 깨워주는 한 잔.</p>
+      <div class="gauges">
+        <div class="gauge" style="--lv:5"><span>CAFFEINE</span><i></i><em>5/5</em></div>
+        <div class="gauge hot" style="--lv:0"><span>SWEETNESS</span><i></i><em>0/5</em></div>
+      </div>
+      <!-- 수업 슬라이드 31: table, caption, thead, th, td 실습 코드 적용 -->
+      <table class="nutrition-table">
+        <caption>NUTRITION FACTS (16oz 기준)</caption>
+        <thead>
+          <tr>
+            <th>열량(kcal)</th>
+            <th>카페인(mg)</th>
+            <th>당류(g)</th>
+            <th>단백질(g)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>15 kcal</td>
+            <td>237 mg</td>
+            <td>0 g</td>
+            <td>1 g</td>
+          </tr>
+        </tbody>
+      </table>
+      <dl class="spec"><div><dt>PRICE</dt><dd>4,000원</dd></div><div><dt>KCAL</dt><dd>15</dd></div><div><dt>TEMP</dt><dd>HOT / ICED</dd></div><div><dt>SIZE</dt><dd>16oz</dd></div></dl>
+      <p class="hashtags"><span>#FOCUS</span><span>#STRONG</span><span>#BEST</span></p>
+      <div class="btns"><a class="btn accent" href="#store">ORDER AT STORE</a><a class="btn line" href="#m-double-americano">BACK TO MENU</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="modal" id="d-americano" aria-label="러쉬 아메리카노 상세">
+  <a class="backdrop" href="#m-americano" aria-label="닫기"></a>
+  <div class="panel">
+    <a class="close" href="#m-americano" aria-label="닫기">✕</a>
+    <div class="panel-img"><img src="images/americano.jpg" alt="러쉬 아메리카노"></div>
+    <div class="panel-info">
+      <p class="eyebrow">COFFEE · DAILY</p>
+      <h2>Rush Americano</h2>
+      <p class="kr">러쉬 아메리카노</p>
+      <p class="desc">고소한 견과류 향과 산뜻한 산미가 균형 잡힌 러쉬의 기본 블렌드. 언제 마셔도 실패 없는 데일리 커피.</p>
+      <div class="gauges">
+        <div class="gauge" style="--lv:3"><span>CAFFEINE</span><i></i><em>3/5</em></div>
+        <div class="gauge hot" style="--lv:0"><span>SWEETNESS</span><i></i><em>0/5</em></div>
+      </div>
+      <dl class="spec"><div><dt>PRICE</dt><dd>3,000원</dd></div><div><dt>KCAL</dt><dd>10</dd></div><div><dt>TEMP</dt><dd>HOT / ICED</dd></div><div><dt>SIZE</dt><dd>16oz</dd></div></dl>
+      <p class="hashtags"><span>#DAILY</span><span>#BALANCE</span></p>
+      <div class="btns"><a class="btn accent" href="#store">ORDER AT STORE</a><a class="btn line" href="#m-americano">BACK TO MENU</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="modal" id="d-espresso-tonic" aria-label="에스프레소 토닉 상세">
+  <a class="backdrop" href="#m-espresso-tonic" aria-label="닫기"></a>
+  <div class="panel">
+    <a class="close" href="#m-espresso-tonic" aria-label="닫기">✕</a>
+    <div class="panel-img"><img src="images/espresso_tonic.jpg" alt="에스프레소 토닉"></div>
+    <div class="panel-info">
+      <p class="eyebrow">COFFEE · NEW</p>
+      <h2>Espresso Tonic</h2>
+      <p class="kr">에스프레소 토닉</p>
+      <p class="desc">청량한 토닉워터 위에 에스프레소를 띄우고 오렌지 슬라이스로 마무리. 톡 쏘는 탄산과 커피의 쌉싸름함이 기분까지 리프레시해요.</p>
+      <div class="gauges">
+        <div class="gauge" style="--lv:4"><span>CAFFEINE</span><i></i><em>4/5</em></div>
+        <div class="gauge hot" style="--lv:2"><span>SWEETNESS</span><i></i><em>2/5</em></div>
+      </div>
+      <dl class="spec"><div><dt>PRICE</dt><dd>4,800원</dd></div><div><dt>KCAL</dt><dd>60</dd></div><div><dt>TEMP</dt><dd>ICED</dd></div><div><dt>SIZE</dt><dd>14oz</dd></div></dl>
+      <p class="hashtags"><span>#REFRESH</span><span>#SPARKLING</span></p>
+      <div class="btns"><a class="btn accent" href="#store">ORDER AT STORE</a><a class="btn line" href="#m-espresso-tonic">BACK TO MENU</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="modal" id="d-decaf" aria-label="디카페인 롱블랙 상세">
+  <a class="backdrop" href="#m-decaf" aria-label="닫기"></a>
+  <div class="panel">
+    <a class="close" href="#m-decaf" aria-label="닫기">✕</a>
+    <div class="panel-img"><img src="images/americano.jpg" alt="디카페인 롱블랙"></div>
+    <div class="panel-info">
+      <p class="eyebrow">COFFEE · DECAF</p>
+      <h2>Decaf Long Black</h2>
+      <p class="kr">디카페인 롱블랙</p>
+      <p class="desc">카페인을 97% 이상 제거한 원두로 내린 롱블랙. 커피 본연의 풍미는 그대로, 늦은 오후에도 부담 없이 즐겨요.</p>
+      <div class="gauges">
+        <div class="gauge" style="--lv:0"><span>CAFFEINE</span><i></i><em>DECAF</em></div>
+        <div class="gauge hot" style="--lv:0"><span>SWEETNESS</span><i></i><em>0/5</em></div>
+      </div>
+      <dl class="spec"><div><dt>PRICE</dt><dd>3,800원</dd></div><div><dt>KCAL</dt><dd>10</dd></div><div><dt>TEMP</dt><dd>HOT / ICED</dd></div><div><dt>SIZE</dt><dd>16oz</dd></div></dl>
+      <p class="hashtags"><span>#DECAF</span><span>#FOCUS</span></p>
+      <div class="btns"><a class="btn accent" href="#store">ORDER AT STORE</a><a class="btn line" href="#m-decaf">BACK TO MENU</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="modal" id="d-flat-white" aria-label="플랫화이트 상세">
+  <a class="backdrop" href="#m-flat-white" aria-label="닫기"></a>
+  <div class="panel">
+    <a class="close" href="#m-flat-white" aria-label="닫기">✕</a>
+    <div class="panel-img"><img src="images/latte.jpg" alt="플랫화이트"></div>
+    <div class="panel-info">
+      <p class="eyebrow">LATTE</p>
+      <h2>Flat White</h2>
+      <p class="kr">플랫화이트</p>
+      <p class="desc">리스트레토 투샷에 벨벳처럼 얇은 우유 거품을 더해 진하지만 부드러운 맛. 천천히 쉬어가고 싶을 때 어울려요.</p>
+      <div class="gauges">
+        <div class="gauge" style="--lv:4"><span>CAFFEINE</span><i></i><em>4/5</em></div>
+        <div class="gauge hot" style="--lv:1"><span>SWEETNESS</span><i></i><em>1/5</em></div>
+      </div>
+      <dl class="spec"><div><dt>PRICE</dt><dd>4,500원</dd></div><div><dt>KCAL</dt><dd>150</dd></div><div><dt>TEMP</dt><dd>HOT / ICED</dd></div><div><dt>SIZE</dt><dd>12oz</dd></div></dl>
+      <p class="hashtags"><span>#RELAX</span><span>#RICH</span></p>
+      <div class="btns"><a class="btn accent" href="#store">ORDER AT STORE</a><a class="btn line" href="#m-flat-white">BACK TO MENU</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="modal" id="d-vanilla" aria-label="바닐라 라떼 상세">
+  <a class="backdrop" href="#m-vanilla" aria-label="닫기"></a>
+  <div class="panel">
+    <a class="close" href="#m-vanilla" aria-label="닫기">✕</a>
+    <div class="panel-img"><img src="images/latte.jpg" alt="바닐라 라떼"></div>
+    <div class="panel-info">
+      <p class="eyebrow">LATTE · BEST</p>
+      <h2>Vanilla Latte</h2>
+      <p class="kr">바닐라 라떼</p>
+      <p class="desc">마다가스카르 바닐라 빈 시럽과 고소한 우유, 러쉬 에스프레소의 조화. 가볍게 당을 채우고 싶을 때 가장 무난한 선택.</p>
+      <div class="gauges">
+        <div class="gauge" style="--lv:2"><span>CAFFEINE</span><i></i><em>2/5</em></div>
+        <div class="gauge hot" style="--lv:3"><span>SWEETNESS</span><i></i><em>3/5</em></div>
+      </div>
+      <dl class="spec"><div><dt>PRICE</dt><dd>4,500원</dd></div><div><dt>KCAL</dt><dd>230</dd></div><div><dt>TEMP</dt><dd>HOT / ICED</dd></div><div><dt>SIZE</dt><dd>16oz</dd></div></dl>
+      <p class="hashtags"><span>#SWEET</span><span>#SOFT</span></p>
+      <div class="btns"><a class="btn accent" href="#store">ORDER AT STORE</a><a class="btn line" href="#m-vanilla">BACK TO MENU</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="modal" id="d-caramel" aria-label="더블 카라멜 라떼 상세">
+  <a class="backdrop" href="#m-caramel" aria-label="닫기"></a>
+  <div class="panel">
+    <a class="close" href="#m-caramel" aria-label="닫기">✕</a>
+    <div class="panel-img"><img src="images/latte.jpg" alt="더블 카라멜 라떼"></div>
+    <div class="panel-info">
+      <p class="eyebrow">LATTE</p>
+      <h2>Double Caramel Latte</h2>
+      <p class="kr">더블 카라멜 라떼</p>
+      <p class="desc">에스프레소 투샷에 수제 카라멜 소스를 두 배로. 진한 커피와 확실한 단맛으로 지친 오후를 한 번에 충전해요.</p>
+      <div class="gauges">
+        <div class="gauge" style="--lv:4"><span>CAFFEINE</span><i></i><em>4/5</em></div>
+        <div class="gauge hot" style="--lv:5"><span>SWEETNESS</span><i></i><em>5/5</em></div>
+      </div>
+      <dl class="spec"><div><dt>PRICE</dt><dd>5,000원</dd></div><div><dt>KCAL</dt><dd>290</dd></div><div><dt>TEMP</dt><dd>HOT / ICED</dd></div><div><dt>SIZE</dt><dd>16oz</dd></div></dl>
+      <p class="hashtags"><span>#SWEET</span><span>#STRONG</span></p>
+      <div class="btns"><a class="btn accent" href="#store">ORDER AT STORE</a><a class="btn line" href="#m-caramel">BACK TO MENU</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="modal" id="d-hojicha" aria-label="호지차 라떼 상세">
+  <a class="backdrop" href="#m-hojicha" aria-label="닫기"></a>
+  <div class="panel">
+    <a class="close" href="#m-hojicha" aria-label="닫기">✕</a>
+    <div class="panel-img"><img src="images/latte.jpg" alt="호지차 라떼"></div>
+    <div class="panel-info">
+      <p class="eyebrow">LATTE · TEA</p>
+      <h2>Hojicha Latte</h2>
+      <p class="kr">호지차 라떼</p>
+      <p class="desc">볶은 녹차 호지차의 구수한 향에 우유를 더한 라떼. 카페인 부담은 적고 마음은 편안하게.</p>
+      <div class="gauges">
+        <div class="gauge" style="--lv:1"><span>CAFFEINE</span><i></i><em>1/5</em></div>
+        <div class="gauge hot" style="--lv:2"><span>SWEETNESS</span><i></i><em>2/5</em></div>
+      </div>
+      <dl class="spec"><div><dt>PRICE</dt><dd>4,800원</dd></div><div><dt>KCAL</dt><dd>190</dd></div><div><dt>TEMP</dt><dd>HOT / ICED</dd></div><div><dt>SIZE</dt><dd>16oz</dd></div></dl>
+      <p class="hashtags"><span>#RELAX</span><span>#NUTTY</span></p>
+      <div class="btns"><a class="btn accent" href="#store">ORDER AT STORE</a><a class="btn line" href="#m-hojicha">BACK TO MENU</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="modal" id="d-coldbrew" aria-label="콜드브루 상세">
+  <a class="backdrop" href="#m-coldbrew" aria-label="닫기"></a>
+  <div class="panel">
+    <a class="close" href="#m-coldbrew" aria-label="닫기">✕</a>
+    <div class="panel-img"><img src="images/coldbrew.jpg" alt="콜드브루"></div>
+    <div class="panel-info">
+      <p class="eyebrow">COLD BREW</p>
+      <h2>Cold Brew</h2>
+      <p class="kr">콜드브루</p>
+      <p class="desc">18시간 동안 차갑게 우려낸 콜드브루. 쓴맛은 줄이고 깔끔한 단맛을 살려 오래도록 집중을 이어가요.</p>
+      <div class="gauges">
+        <div class="gauge" style="--lv:3"><span>CAFFEINE</span><i></i><em>3/5</em></div>
+        <div class="gauge hot" style="--lv:0"><span>SWEETNESS</span><i></i><em>0/5</em></div>
+      </div>
+      <dl class="spec"><div><dt>PRICE</dt><dd>4,200원</dd></div><div><dt>KCAL</dt><dd>10</dd></div><div><dt>TEMP</dt><dd>ICED</dd></div><div><dt>SIZE</dt><dd>16oz</dd></div></dl>
+      <p class="hashtags"><span>#FOCUS</span><span>#CLEAN</span></p>
+      <div class="btns"><a class="btn accent" href="#store">ORDER AT STORE</a><a class="btn line" href="#m-coldbrew">BACK TO MENU</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="modal" id="d-citrus-cb" aria-label="시트러스 콜드브루 상세">
+  <a class="backdrop" href="#m-citrus-cb" aria-label="닫기"></a>
+  <div class="panel">
+    <a class="close" href="#m-citrus-cb" aria-label="닫기">✕</a>
+    <div class="panel-img"><img src="images/espresso_tonic.jpg" alt="시트러스 콜드브루"></div>
+    <div class="panel-info">
+      <p class="eyebrow">COLD BREW · NEW</p>
+      <h2>Citrus Cold Brew</h2>
+      <p class="kr">시트러스 콜드브루</p>
+      <p class="desc">콜드브루에 오렌지와 레몬 과즙을 더해 상큼하게. 커피가 부담스러운 날에도 가볍게 즐기는 리프레시 커피.</p>
+      <div class="gauges">
+        <div class="gauge" style="--lv:2"><span>CAFFEINE</span><i></i><em>2/5</em></div>
+        <div class="gauge hot" style="--lv:2"><span>SWEETNESS</span><i></i><em>2/5</em></div>
+      </div>
+      <dl class="spec"><div><dt>PRICE</dt><dd>4,900원</dd></div><div><dt>KCAL</dt><dd>70</dd></div><div><dt>TEMP</dt><dd>ICED</dd></div><div><dt>SIZE</dt><dd>16oz</dd></div></dl>
+      <p class="hashtags"><span>#REFRESH</span><span>#CITRUS</span></p>
+      <div class="btns"><a class="btn accent" href="#store">ORDER AT STORE</a><a class="btn line" href="#m-citrus-cb">BACK TO MENU</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="modal" id="d-oat-cb" aria-label="오트 콜드브루 상세">
+  <a class="backdrop" href="#m-oat-cb" aria-label="닫기"></a>
+  <div class="panel">
+    <a class="close" href="#m-oat-cb" aria-label="닫기">✕</a>
+    <div class="panel-img"><img src="images/latte.jpg" alt="오트 콜드브루"></div>
+    <div class="panel-info">
+      <p class="eyebrow">COLD BREW · VEGAN</p>
+      <h2>Oat Cold Brew</h2>
+      <p class="kr">오트 콜드브루</p>
+      <p class="desc">콜드브루에 고소한 오트밀크를 더한 식물성 라떼. 부드럽고 가벼운 마무리로 여유로운 시간에 어울려요.</p>
+      <div class="gauges">
+        <div class="gauge" style="--lv:3"><span>CAFFEINE</span><i></i><em>3/5</em></div>
+        <div class="gauge hot" style="--lv:1"><span>SWEETNESS</span><i></i><em>1/5</em></div>
+      </div>
+      <dl class="spec"><div><dt>PRICE</dt><dd>5,200원</dd></div><div><dt>KCAL</dt><dd>140</dd></div><div><dt>TEMP</dt><dd>ICED</dd></div><div><dt>SIZE</dt><dd>16oz</dd></div></dl>
+      <p class="hashtags"><span>#OAT</span><span>#VEGAN</span></p>
+      <div class="btns"><a class="btn accent" href="#store">ORDER AT STORE</a><a class="btn line" href="#m-oat-cb">BACK TO MENU</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="modal" id="d-chocolate" aria-label="다크 초콜릿 상세">
+  <a class="backdrop" href="#m-chocolate" aria-label="닫기"></a>
+  <div class="panel">
+    <a class="close" href="#m-chocolate" aria-label="닫기">✕</a>
+    <div class="panel-img"><img src="images/chocolate.jpg" alt="다크 초콜릿"></div>
+    <div class="panel-info">
+      <p class="eyebrow">NON-COFFEE · CAFFEINE FREE</p>
+      <h2>Dark Chocolate</h2>
+      <p class="kr">다크 초콜릿</p>
+      <p class="desc">카카오 70% 다크 초콜릿을 녹여 만든 진한 초콜릿 음료. 카페인 걱정 없이 당을 확실하게 충전해요.</p>
+      <div class="gauges">
+        <div class="gauge" style="--lv:0"><span>CAFFEINE</span><i></i><em>0/5</em></div>
+        <div class="gauge hot" style="--lv:4"><span>SWEETNESS</span><i></i><em>4/5</em></div>
+      </div>
+      <dl class="spec"><div><dt>PRICE</dt><dd>4,500원</dd></div><div><dt>KCAL</dt><dd>320</dd></div><div><dt>TEMP</dt><dd>HOT / ICED</dd></div><div><dt>SIZE</dt><dd>16oz</dd></div></dl>
+      <p class="hashtags"><span>#SWEET</span><span>#ZERO</span></p>
+      <div class="btns"><a class="btn accent" href="#store">ORDER AT STORE</a><a class="btn line" href="#m-chocolate">BACK TO MENU</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="modal" id="d-grapefruit" aria-label="자몽 에이드 상세">
+  <a class="backdrop" href="#m-grapefruit" aria-label="닫기"></a>
+  <div class="panel">
+    <a class="close" href="#m-grapefruit" aria-label="닫기">✕</a>
+    <div class="panel-img"><img src="images/grapefruit_ade.jpg" alt="자몽 에이드"></div>
+    <div class="panel-info">
+      <p class="eyebrow">NON-COFFEE · CAFFEINE FREE</p>
+      <h2>Grapefruit Ade</h2>
+      <p class="kr">자몽 에이드</p>
+      <p class="desc">생자몽 과육과 탄산수를 듬뿍. 쌉싸름하고 상큼한 맛이 답답한 기분을 시원하게 날려줘요.</p>
+      <div class="gauges">
+        <div class="gauge" style="--lv:0"><span>CAFFEINE</span><i></i><em>0/5</em></div>
+        <div class="gauge hot" style="--lv:3"><span>SWEETNESS</span><i></i><em>3/5</em></div>
+      </div>
+      <dl class="spec"><div><dt>PRICE</dt><dd>4,800원</dd></div><div><dt>KCAL</dt><dd>160</dd></div><div><dt>TEMP</dt><dd>ICED</dd></div><div><dt>SIZE</dt><dd>20oz</dd></div></dl>
+      <p class="hashtags"><span>#REFRESH</span><span>#ZERO</span></p>
+      <div class="btns"><a class="btn accent" href="#store">ORDER AT STORE</a><a class="btn line" href="#m-grapefruit">BACK TO MENU</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="modal" id="d-chamomile" aria-label="캐모마일 블렌드 상세">
+  <a class="backdrop" href="#m-chamomile" aria-label="닫기"></a>
+  <div class="panel">
+    <a class="close" href="#m-chamomile" aria-label="닫기">✕</a>
+    <div class="panel-img"><img src="images/tea.jpg" alt="캐모마일 블렌드"></div>
+    <div class="panel-info">
+      <p class="eyebrow">TEA · CAFFEINE FREE</p>
+      <h2>Chamomile Blend</h2>
+      <p class="kr">캐모마일 블렌드</p>
+      <p class="desc">캐모마일에 레몬밤과 라벤더를 블렌딩한 허브티. 카페인 없이 긴장을 풀어주는 편안한 한 잔.</p>
+      <div class="gauges">
+        <div class="gauge" style="--lv:0"><span>CAFFEINE</span><i></i><em>0/5</em></div>
+        <div class="gauge hot" style="--lv:0"><span>SWEETNESS</span><i></i><em>0/5</em></div>
+      </div>
+      <dl class="spec"><div><dt>PRICE</dt><dd>4,000원</dd></div><div><dt>KCAL</dt><dd>0</dd></div><div><dt>TEMP</dt><dd>HOT / ICED</dd></div><div><dt>SIZE</dt><dd>12oz</dd></div></dl>
+      <p class="hashtags"><span>#RELAX</span><span>#HERB</span></p>
+      <div class="btns"><a class="btn accent" href="#store">ORDER AT STORE</a><a class="btn line" href="#m-chamomile">BACK TO MENU</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="modal" id="d-earlgrey" aria-label="얼그레이 티 상세">
+  <a class="backdrop" href="#m-earlgrey" aria-label="닫기"></a>
+  <div class="panel">
+    <a class="close" href="#m-earlgrey" aria-label="닫기">✕</a>
+    <div class="panel-img"><img src="images/tea.jpg" alt="얼그레이 티"></div>
+    <div class="panel-info">
+      <p class="eyebrow">TEA · CLASSIC</p>
+      <h2>Earl Grey</h2>
+      <p class="kr">얼그레이 티</p>
+      <p class="desc">베르가못 향이 은은한 클래식 얼그레이. 적당한 카페인으로 가볍게 머리를 맑게 해줘요.</p>
+      <div class="gauges">
+        <div class="gauge" style="--lv:2"><span>CAFFEINE</span><i></i><em>2/5</em></div>
+        <div class="gauge hot" style="--lv:0"><span>SWEETNESS</span><i></i><em>0/5</em></div>
+      </div>
+      <dl class="spec"><div><dt>PRICE</dt><dd>4,000원</dd></div><div><dt>KCAL</dt><dd>0</dd></div><div><dt>TEMP</dt><dd>HOT / ICED</dd></div><div><dt>SIZE</dt><dd>12oz</dd></div></dl>
+      <p class="hashtags"><span>#TEA</span><span>#CLASSIC</span></p>
+      <div class="btns"><a class="btn accent" href="#store">ORDER AT STORE</a><a class="btn line" href="#m-earlgrey">BACK TO MENU</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="modal" id="d-strawberry" aria-label="딸기 요거트 스무디 상세">
+  <a class="backdrop" href="#m-strawberry" aria-label="닫기"></a>
+  <div class="panel">
+    <a class="close" href="#m-strawberry" aria-label="닫기">✕</a>
+    <div class="panel-img"><img src="images/smoothie.jpg" alt="딸기 요거트 스무디"></div>
+    <div class="panel-info">
+      <p class="eyebrow">SMOOTHIE · CAFFEINE FREE</p>
+      <h2>Strawberry Yogurt Smoothie</h2>
+      <p class="kr">딸기 요거트 스무디</p>
+      <p class="desc">국산 딸기와 플레인 요거트를 갈아 만든 스무디. 새콤달콤한 맛으로 기분 전환과 당 충전을 동시에.</p>
+      <div class="gauges">
+        <div class="gauge" style="--lv:0"><span>CAFFEINE</span><i></i><em>0/5</em></div>
+        <div class="gauge hot" style="--lv:4"><span>SWEETNESS</span><i></i><em>4/5</em></div>
+      </div>
+      <dl class="spec"><div><dt>PRICE</dt><dd>5,500원</dd></div><div><dt>KCAL</dt><dd>280</dd></div><div><dt>TEMP</dt><dd>ICED</dd></div><div><dt>SIZE</dt><dd>16oz</dd></div></dl>
+      <p class="hashtags"><span>#SWEET</span><span>#FRUIT</span></p>
+      <div class="btns"><a class="btn accent" href="#store">ORDER AT STORE</a><a class="btn line" href="#m-strawberry">BACK TO MENU</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="modal" id="d-cheesecake" aria-label="바스크 치즈케이크 상세">
+  <a class="backdrop" href="#m-cheesecake" aria-label="닫기"></a>
+  <div class="panel">
+    <a class="close" href="#m-cheesecake" aria-label="닫기">✕</a>
+    <div class="panel-img"><img src="images/cheesecake.jpg" alt="바스크 치즈케이크"></div>
+    <div class="panel-info">
+      <p class="eyebrow">DESSERT · BEST</p>
+      <h2>Basque Cheesecake</h2>
+      <p class="kr">바스크 치즈케이크</p>
+      <p class="desc">겉은 진하게 그을리고 속은 크리미한 바스크 치즈케이크. 진한 아메리카노와 함께하면 완벽한 조합이에요.</p>
+      <div class="gauges">
+        <div class="gauge hot" style="--lv:4"><span>SWEETNESS</span><i></i><em>4/5</em></div>
+      </div>
+      <dl class="spec"><div><dt>PRICE</dt><dd>6,500원</dd></div><div><dt>KCAL</dt><dd>420</dd></div><div><dt>PAIRING</dt><dd>AMERICANO</dd></div><div><dt>SIZE</dt><dd>1 SLICE</dd></div></dl>
+      <p class="hashtags"><span>#DESSERT</span><span>#PAIRING</span></p>
+      <div class="btns"><a class="btn accent" href="#store">ORDER AT STORE</a><a class="btn line" href="#m-cheesecake">BACK TO MENU</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="modal" id="d-saltbread" aria-label="소금빵 상세">
+  <a class="backdrop" href="#m-saltbread" aria-label="닫기"></a>
+  <div class="panel">
+    <a class="close" href="#m-saltbread" aria-label="닫기">✕</a>
+    <div class="panel-img"><img src="images/saltbread.jpg" alt="소금빵"></div>
+    <div class="panel-info">
+      <p class="eyebrow">DESSERT</p>
+      <h2>Salt Bread</h2>
+      <p class="kr">소금빵</p>
+      <p class="desc">버터를 듬뿍 넣어 겉은 바삭, 속은 촉촉한 소금빵. 짭짤한 맛이 부드러운 라떼와 잘 어울려요.</p>
+      <div class="gauges">
+        <div class="gauge hot" style="--lv:1"><span>SWEETNESS</span><i></i><em>1/5</em></div>
+      </div>
+      <dl class="spec"><div><dt>PRICE</dt><dd>3,500원</dd></div><div><dt>KCAL</dt><dd>280</dd></div><div><dt>PAIRING</dt><dd>LATTE</dd></div><div><dt>SIZE</dt><dd>2 PCS</dd></div></dl>
+      <p class="hashtags"><span>#DESSERT</span><span>#BUTTER</span></p>
+      <div class="btns"><a class="btn accent" href="#store">ORDER AT STORE</a><a class="btn line" href="#m-saltbread">BACK TO MENU</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 매장 찾기 -->
+<section class="modal" id="store" aria-label="매장 찾기">
+  <a class="backdrop" href="#menu" aria-label="닫기"></a>
+  <div class="panel store">
+    <a class="close" href="#menu" aria-label="닫기">✕</a>
+    <div class="panel-info">
+      <p class="eyebrow">STORE FINDER</p>
+      <h2>Find a Rush<br>near you</h2>
+      <p class="desc">가까운 러쉬커피 매장에서 바로 주문하세요. 고른 메뉴를 말하면 가장 빠르게 준비해드려요.</p>
+      <ul class="store-list">
+        <li><b>01</b><div><strong>RUSH 성수</strong><span>서울 성동구 연무장길 00 · 07:30 – 22:00</span></div><em class="open">OPEN</em></li>
+        <li><b>02</b><div><strong>RUSH 강남역</strong><span>서울 강남구 강남대로 000 · 07:00 – 23:00</span></div><em class="open">OPEN</em></li>
+        <li><b>03</b><div><strong>RUSH 홍대입구</strong><span>서울 마포구 양화로 00 · 08:00 – 24:00</span></div><em class="open">OPEN</em></li>
+        <li><b>04</b><div><strong>RUSH 여의도 IFC</strong><span>서울 영등포구 국제금융로 00 · 07:00 – 20:00</span></div><em>SOON</em></li>
+      </ul>
+      <div class="btns"><a class="btn dark" href="#pick">PICK AGAIN</a><a class="btn line" href="#menu">BACK TO MENU</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="footer-in">
+    <div class="footer-copy">
+      <h2>바쁜 하루, 고민은 짧게.<br>지금의 컨디션에 맞는 <em>한 잔</em>.</h2>
+      <p>RUSH COFFEE는 메뉴 앞에서 오래 고민하지 않도록, 지금 당신의 상태와 취향에 맞는 음료를 빠르게 찾아주는 커피 브랜드입니다. 집중이 필요할 때, 당이 떨어졌을 때, 기분 전환이 필요할 때 — 러쉬가 딱 맞는 한 잔을 골라드릴게요.</p>
+    </div>
+    <div class="footer-big">RUSH COFFEE<span>.</span></div>
+    <div class="footer-row">
+      <span>© 2026 RUSH COFFEE — 가상 브랜드 웹사이트 (22661126 이채연)</span>
+      <!-- 수업 슬라이드 21, 15: a 태그 target="_blank" 및 text-decoration 실습 -->
+      <div class="footer-links">
+        <a href="#pick">Top ↑</a>
+        <a href="#store">Store Locations</a>
+        <a href="https://www.mega-mgccoffee.com/" target="_blank" rel="noopener noreferrer">벤치마킹 사이트 ↗</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
