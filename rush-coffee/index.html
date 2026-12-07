@@ -64,7 +64,6 @@
     <div class="survey-bar">
       <div class="survey-bar-title">
         <span>⚡ QUICK CUSTOM</span>
-        <small style="color:var(--mute);font-weight:600;">| 수업 실습 폼 요소 연동</small>
       </div>
       <div class="survey-inputs">
         <label class="survey-item">
@@ -496,6 +495,138 @@
         </div>
       </div>
     </article>
+
+    <!-- RUSH AI: 제미나이 대화 UI 로직을 radio + :has() + animation-delay로 구현 (No JS) -->
+    <section class="ai" aria-label="RUSH AI에게 물어보기">
+      <svg width="0" height="0" aria-hidden="true"><defs><linearGradient id="ai-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A0703F"/><stop offset=".55" stop-color="#5C3A1E"/><stop offset="1" stop-color="#111111"/></linearGradient></defs></svg>
+
+      <div class="ai-head">
+        <span class="ai-name"><svg class="spark" viewBox="0 0 24 24"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg>RUSH AI</span>
+        <label class="ai-new" for="ask-none">＋ 새 채팅</label>
+      </div>
+
+      <div class="ai-body">
+        <!-- 질문 전: 인사 -->
+        <div class="ai-hello">
+          <h2 class="ai-greet"><span>안녕하세요!</span><br>이 한 잔, 더 궁금한 게 있나요?</h2>
+          <p>아래 질문을 누르면 지금 추천된 음료 기준으로 답해드려요.</p>
+        </div>
+
+        <!-- Q1. 향 -->
+        <div class="turn" id="turn-aroma">
+          <p class="me">이 커피 향은 어때?</p>
+          <div class="bot">
+            <svg class="spark bot-ico" viewBox="0 0 24 24"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg>
+            <div class="bot-txt">
+              <div class="think"><i></i><i></i><i></i></div>
+              <div class="reply">
+                <p class="v v-focus-strong"><b>다크 초콜릿과 구운 견과 향이 진하게 올라와요.</b> 더블샷이라 첫 모금부터 로스팅 향이 묵직하고, 끝에 쌉싸름한 여운이 길게 남아요.</p>
+                <p class="v v-focus-light"><b>쓴 향 없이 깔끔한 카카오 향이에요.</b> 찬물로 오래 우려서 산미와 탄 향이 적고, 마실수록 은은한 단내가 느껴져요.</p>
+                <p class="v v-focus-zero"><b>디카페인이지만 향은 일반 롱블랙과 거의 같아요.</b> 고소한 곡물 향과 가벼운 초콜릿 향이 나서 커피 마시는 기분은 그대로예요.</p>
+                <p class="v v-sweet-strong"><b>달큰한 카라멜 향이 먼저, 에스프레소 향이 뒤따라와요.</b> 투샷이라 카라멜에 묻히지 않고 커피 향도 또렷하게 남아요.</p>
+                <p class="v v-sweet-light"><b>바닐라 향이 부드럽게 퍼져요.</b> 우유 향과 섞여서 달콤하지만 과하지 않고, 커피 향은 뒤에서 살짝 받쳐주는 정도예요.</p>
+                <p class="v v-sweet-zero"><b>이건 커피가 아니라 카카오 음료예요.</b> 진한 다크 초콜릿 향에 살짝 쌉싸름한 카카오 향이 섞여 있어요.</p>
+                <p class="v v-refresh-strong"><b>상큼한 토닉 향 위로 에스프레소 향이 확 올라와요.</b> 탄산이 터질 때마다 시트러스와 로스팅 향이 번갈아 느껴져요.</p>
+                <p class="v v-refresh-light"><b>오렌지 껍질 같은 시트러스 향이 산뜻해요.</b> 콜드브루의 부드러운 커피 향이 바탕에 깔려 있어서 가볍게 마시기 좋아요.</p>
+                <p class="v v-refresh-zero"><b>이건 커피가 아니라 자몽 에이드예요.</b> 자몽 특유의 쌉싸름하고 상큼한 향이 탄산과 함께 시원하게 올라와요.</p>
+                <p class="v v-relax-strong"><b>고소한 우유 향 속에 진한 에스프레소 향이 살아 있어요.</b> 라떼보다 우유가 적어서 커피 향이 더 선명해요.</p>
+                <p class="v v-relax-light"><b>이건 커피가 아니라 볶은 녹차 라떼예요.</b> 보리차처럼 구수한 향에 우유 향이 더해져 편안한 느낌이에요.</p>
+                <p class="v v-relax-zero"><b>이건 커피가 아니라 허브티예요.</b> 사과와 꿀을 닮은 캐모마일 향이 은은하게 퍼져요.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q2. 파라다이스홀 비교 -->
+        <div class="turn" id="turn-compare">
+          <p class="me">파라다이스홀 카페 아메리카노에 비하면 얼마나 진할까?</p>
+          <div class="bot">
+            <svg class="spark bot-ico" viewBox="0 0 24 24"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg>
+            <div class="bot-txt">
+              <div class="think"><i></i><i></i><i></i></div>
+              <div class="reply">
+                <p class="v v-focus-strong"><b>훨씬 진해요.</b> 파라다이스홀 아메리카노를 보통(3/5)으로 보면, 더블샷은 샷이 하나 더 들어간 5/5예요. 연하게 마시던 분이라면 물을 조금 더 타도 괜찮아요.</p>
+                <p class="v v-focus-light"><b>진하기는 비슷하고, 맛은 더 부드러워요.</b> 카페인은 비슷한 3/5 수준이지만 쓴맛이 적어서 체감은 오히려 연하게 느껴질 수 있어요.</p>
+                <p class="v v-focus-zero"><b>맛의 진하기는 비슷하지만, 카페인은 거의 없어요.</b> 파라다이스홀 아메리카노처럼 마시되 카페인 부담만 빼고 싶을 때 좋아요.</p>
+                <p class="v v-sweet-strong"><b>커피 맛은 조금 더 진해요.</b> 투샷(4/5)이라 아메리카노보다 카페인은 높지만, 카라멜과 우유 덕분에 쓴맛은 훨씬 덜해요.</p>
+                <p class="v v-sweet-light"><b>더 연해요.</b> 카페인이 2/5 수준이라 파라다이스홀 아메리카노보다 가볍고, 우유가 들어가서 훨씬 부드러워요.</p>
+                <p class="v v-sweet-zero"><b>비교 대상이 아니에요, 카페인이 0이거든요.</b> 커피 대신 진한 카카오 맛으로 당을 채우는 음료예요.</p>
+                <p class="v v-refresh-strong"><b>카페인은 조금 더 높고, 맛은 더 가볍게 느껴져요.</b> 에스프레소가 4/5 수준이지만 토닉의 탄산과 단맛이 쓴맛을 덜어줘요.</p>
+                <p class="v v-refresh-light"><b>더 연해요.</b> 2/5 수준이라 파라다이스홀 아메리카노보다 가볍고, 시트러스 향 덕분에 산뜻하게 넘어가요.</p>
+                <p class="v v-refresh-zero"><b>카페인 0, 커피가 아닌 에이드예요.</b> 커피 대신 탄산으로 정신을 깨우고 싶을 때 골라보세요.</p>
+                <p class="v v-relax-strong"><b>커피 맛은 더 진해요.</b> 카페인은 4/5로 조금 높고, 우유가 적어서 라떼 중에서는 가장 진하게 느껴져요.</p>
+                <p class="v v-relax-light"><b>훨씬 연해요.</b> 호지차라서 카페인이 1/5 정도밖에 안 돼요. 커피가 부담스러운 날 대신 마시기 좋아요.</p>
+                <p class="v v-relax-zero"><b>카페인 0, 허브티예요.</b> 아메리카노 대신 마음 편히 쉬어가는 한 잔이에요.</p>
+              </div>
+              <div class="gauges compare">
+                <div class="gauge" style="--lv:3"><span>PARADISE</span><i></i><em>3/5</em></div>
+                <div class="v v-focus-strong"><div class="gauge hot" style="--lv:5"><span>THIS DRINK</span><i></i><em>5/5</em></div></div>
+                <div class="v v-focus-light"><div class="gauge hot" style="--lv:3"><span>THIS DRINK</span><i></i><em>3/5</em></div></div>
+                <div class="v v-focus-zero"><div class="gauge hot" style="--lv:0"><span>THIS DRINK</span><i></i><em>DECAF</em></div></div>
+                <div class="v v-sweet-strong"><div class="gauge hot" style="--lv:4"><span>THIS DRINK</span><i></i><em>4/5</em></div></div>
+                <div class="v v-sweet-light"><div class="gauge hot" style="--lv:2"><span>THIS DRINK</span><i></i><em>2/5</em></div></div>
+                <div class="v v-sweet-zero"><div class="gauge hot" style="--lv:0"><span>THIS DRINK</span><i></i><em>0/5</em></div></div>
+                <div class="v v-refresh-strong"><div class="gauge hot" style="--lv:4"><span>THIS DRINK</span><i></i><em>4/5</em></div></div>
+                <div class="v v-refresh-light"><div class="gauge hot" style="--lv:2"><span>THIS DRINK</span><i></i><em>2/5</em></div></div>
+                <div class="v v-refresh-zero"><div class="gauge hot" style="--lv:0"><span>THIS DRINK</span><i></i><em>0/5</em></div></div>
+                <div class="v v-relax-strong"><div class="gauge hot" style="--lv:4"><span>THIS DRINK</span><i></i><em>4/5</em></div></div>
+                <div class="v v-relax-light"><div class="gauge hot" style="--lv:1"><span>THIS DRINK</span><i></i><em>1/5</em></div></div>
+                <div class="v v-relax-zero"><div class="gauge hot" style="--lv:0"><span>THIS DRINK</span><i></i><em>0/5</em></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q3. 늦은 오후 -->
+        <div class="turn" id="turn-night">
+          <p class="me">오후 늦게 마셔도 잠 잘 수 있을까?</p>
+          <div class="bot">
+            <svg class="spark bot-ico" viewBox="0 0 24 24"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg>
+            <div class="bot-txt">
+              <div class="think"><i></i><i></i><i></i></div>
+              <div class="reply">
+                <p class="v v-strong"><b>오후 3시 이후라면 추천하지 않아요.</b> 카페인이 강한 편이라 저녁까지 남을 수 있어요. 늦은 시간엔 PICK에서 LIGHT나 CAFFEINE FREE를 골라보세요.</p>
+                <p class="v v-light"><b>저녁 전까지는 괜찮아요.</b> 카페인이 가벼운 편이지만 예민하다면 잠들기 6시간 전까지만 마시는 걸 추천해요.</p>
+                <p class="v v-zero"><b>네, 언제 마셔도 괜찮아요.</b> 카페인이 없거나 거의 없어서 밤에 마셔도 부담이 적어요.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q4. 디저트 -->
+        <div class="turn" id="turn-dessert">
+          <p class="me">같이 먹을 디저트 추천해줘</p>
+          <div class="bot">
+            <svg class="spark bot-ico" viewBox="0 0 24 24"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg>
+            <div class="bot-txt">
+              <div class="think"><i></i><i></i><i></i></div>
+              <div class="reply">
+                <p class="v v-focus"><b>소금빵을 추천해요.</b> 짭짤한 버터 맛이 쓴 커피와 잘 맞고, 손에 묻지 않아서 일하면서 먹기 좋아요. <a href="#d-saltbread">소금빵 보기 →</a></p>
+                <p class="v v-sweet"><b>소금빵으로 단짠 조합을 만들어보세요.</b> 달콤한 음료에 짭짤한 빵을 곁들이면 끝까지 질리지 않아요. <a href="#d-saltbread">소금빵 보기 →</a></p>
+                <p class="v v-refresh"><b>바스크 치즈케이크를 추천해요.</b> 상큼하고 톡 쏘는 음료가 꾸덕한 치즈 맛을 깔끔하게 정리해줘요. <a href="#d-cheesecake">치즈케이크 보기 →</a></p>
+                <p class="v v-relax"><b>바스크 치즈케이크와 천천히 즐겨보세요.</b> 부드러운 한 잔과 진한 치즈케이크가 쉬는 시간을 더 여유롭게 만들어줘요. <a href="#d-cheesecake">치즈케이크 보기 →</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 추천 질문 칩 (radio + label for 연동) -->
+      <div class="ai-chips">
+        <input class="vh" type="radio" name="ask" id="ask-none" checked>
+        <input class="vh" type="radio" name="ask" id="ask-aroma"><label class="ai-chip" for="ask-aroma">이 커피 향은 어때?</label>
+        <input class="vh" type="radio" name="ask" id="ask-compare"><label class="ai-chip" for="ask-compare">파라다이스홀 카페 아메리카노에 비하면 얼마나 진할까?</label>
+        <input class="vh" type="radio" name="ask" id="ask-night"><label class="ai-chip" for="ask-night">오후 늦게 마셔도 잠 잘 수 있을까?</label>
+        <input class="vh" type="radio" name="ask" id="ask-dessert"><label class="ai-chip" for="ask-dessert">같이 먹을 디저트 추천해줘</label>
+      </div>
+
+      <label class="ai-input">
+        <input type="text" placeholder="RUSH AI에게 물어보기" aria-label="RUSH AI에게 물어보기">
+        <span class="ai-send" aria-hidden="true">↑</span>
+      </label>
+      <p class="ai-hint">지금은 위의 추천 질문에만 답할 수 있어요.</p>
+      <p class="ai-note">RUSH AI는 실수할 수 있어요. 정확한 정보는 매장에서 확인하세요.</p>
+    </section>
 
     <a class="btn dark wide" href="#menu">SEE FULL MENU →</a>
   </div>

@@ -7,6 +7,7 @@
      4. Box-shadow (다층 그림자, 입체감) & Linear-gradient (대각선 배색)
      5. Table (caption, thead, tbody, th, td) 영양성분 정보
      6. Form inputs (select-option, range, text, radio, label for 연동)
+     7. RUSH AI 챗 (radio :checked + :has 분기, animation-delay 로딩 → 답변, :placeholder-shown)
    ========================================================= */
 :root{
   --bg:#F2F0EC;
@@ -268,6 +269,90 @@ body:has(#t-hot:checked) .iced-note{display:block}
 .mini:hover::after{transform:translateX(4px)}
 
 /* =========================================================
+   RUSH AI — 제미나이 대화 UI 로직 (radio :checked + :has + animation-delay)
+   ========================================================= */
+@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes thinkOut{to{opacity:0;visibility:hidden}}
+@keyframes stream{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+
+.ai{display:none;margin-top:48px;padding:36px 44px 28px;background:linear-gradient(180deg,var(--paper) 50%,#F1E6D8 100%);border:1.5px solid var(--ink);animation:rise .6s cubic-bezier(.2,.7,.2,1)}
+body:has([name=q1]:checked):has([name=q2]:checked) .ai{display:block}
+.spark{width:22px;height:22px;fill:url(#ai-grad);flex-shrink:0}
+
+.ai-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.ai-name{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:800;letter-spacing:.04em}
+.ai-new{font-size:13px;font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .2s}
+.ai-new:hover{background:var(--bg)}
+.ai:has(#ask-none:checked) .ai-new{visibility:hidden}
+
+.ai-body{min-height:280px;padding:40px 0 32px}
+/* 질문 전: 그라데이션 인사 (Gemini greeting) */
+.ai-greet{font-size:clamp(28px,3.6vw,44px);font-weight:700;line-height:1.25;letter-spacing:-.02em;color:#C4BFB7}
+.ai-greet span{background:linear-gradient(74deg,#A0703F 0,#5C3A1E 50%,#111111 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ai-hello p{margin-top:14px;font-size:15px;color:var(--mute)}
+.ai:not(:has(#ask-none:checked)) .ai-hello{display:none}
+
+/* 대화 턴: 선택한 질문만 노출 */
+.turn{display:none;flex-direction:column;gap:28px}
+.ai:has(#ask-aroma:checked) #turn-aroma,
+.ai:has(#ask-compare:checked) #turn-compare,
+.ai:has(#ask-night:checked) #turn-night,
+.ai:has(#ask-dessert:checked) #turn-dessert{display:flex}
+.me{align-self:flex-end;max-width:70%;padding:14px 22px;background:var(--bg);border-radius:24px 6px 24px 24px;font-size:15px;font-weight:600;animation:rise .35s ease}
+.bot{display:flex;gap:16px;align-items:flex-start}
+.bot-ico{width:28px;height:28px;margin-top:2px;animation:spin 1.2s cubic-bezier(.6,0,.4,1)} /* 생각하는 동안 스파크 회전 */
+.bot-txt{flex:1;display:grid}
+.bot-txt > *{grid-area:1/1}
+.bot-txt .compare{grid-area:2/1;margin-top:20px;max-width:440px;animation:fade .4s 2.4s both}
+/* 로딩 셔머 → 답변 스트리밍 */
+.think{display:grid;gap:10px;padding-top:6px;animation:thinkOut .2s 1.2s forwards}
+.think i{height:14px;border-radius:7px;background:linear-gradient(90deg,#EEEBE6 0,#E3CFB8 50%,#EEEBE6 100%);background-size:200% 100%;animation:shimmer 1s linear infinite}
+.think i:last-child{width:60%}
+.reply{font-size:15.5px;line-height:1.85;color:#333;animation:stream 1.2s 1.3s ease-out both}
+.reply b{color:var(--ink)}
+.reply a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* 음료 / 상태별 답변 분기 */
+.v{display:none}
+body:has(#q1-focus:checked):has(#q2-strong:checked) .v-focus-strong,
+body:has(#q1-focus:checked):has(#q2-light:checked) .v-focus-light,
+body:has(#q1-focus:checked):has(#q2-zero:checked) .v-focus-zero,
+body:has(#q1-sweet:checked):has(#q2-strong:checked) .v-sweet-strong,
+body:has(#q1-sweet:checked):has(#q2-light:checked) .v-sweet-light,
+body:has(#q1-sweet:checked):has(#q2-zero:checked) .v-sweet-zero,
+body:has(#q1-refresh:checked):has(#q2-strong:checked) .v-refresh-strong,
+body:has(#q1-refresh:checked):has(#q2-light:checked) .v-refresh-light,
+body:has(#q1-refresh:checked):has(#q2-zero:checked) .v-refresh-zero,
+body:has(#q1-relax:checked):has(#q2-strong:checked) .v-relax-strong,
+body:has(#q1-relax:checked):has(#q2-light:checked) .v-relax-light,
+body:has(#q1-relax:checked):has(#q2-zero:checked) .v-relax-zero,
+body:has(#q2-strong:checked) .v-strong,
+body:has(#q2-light:checked) .v-light,
+body:has(#q2-zero:checked) .v-zero,
+body:has(#q1-focus:checked) .v-focus,
+body:has(#q1-sweet:checked) .v-sweet,
+body:has(#q1-refresh:checked) .v-refresh,
+body:has(#q1-relax:checked) .v-relax{display:block}
+
+/* 추천 질문 칩 */
+.ai-chips{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.ai-chip{padding:11px 18px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font-size:14px;font-weight:600;cursor:pointer;transition:all .2s ease}
+.ai-chip:hover{background:var(--bg);border-color:var(--ink)}
+.ai-chip:active{transform:scale(.97)}
+.vh:checked + .ai-chip{background:var(--ink);border-color:var(--ink);color:#fff}
+.vh:focus-visible + .ai-chip{outline:3px solid var(--accent);outline-offset:2px}
+
+/* 입력창 (Gemini pill) */
+.ai-input{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 26px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);transition:border-color .25s,box-shadow .25s}
+.ai-input:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.ai-input input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;font-size:15px;padding:10px 0}
+.ai-send{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:800;background:#E2DED7;color:#fff;transition:background .25s}
+.ai-input:has(input:not(:placeholder-shown)) .ai-send{background:var(--accent)}
+.ai-hint{display:none;margin-top:10px;padding-left:26px;font-size:13px;font-weight:700;color:var(--accent)}
+.ai:has(.ai-input input:not(:placeholder-shown)) .ai-hint{display:block}
+.ai-note{margin-top:14px;text-align:center;font-size:12px;color:var(--mute)}
+
+/* =========================================================
    03. MENU
    ========================================================= */
 .filters{position:relative;display:flex;flex-wrap:wrap;gap:12px;margin-bottom:48px}
@@ -398,6 +483,11 @@ body:has(.modal:target){overflow:hidden}
   .hero-tag{left:14px;bottom:14px;padding:12px 16px}
   .hero-tag b{font-size:24px}
   .survey-bar{flex-direction:column;align-items:flex-start}
+  .ai{padding:24px 18px 20px}
+  .ai-body{padding:28px 0 24px}
+  .me{max-width:88%}
+  .bot{gap:10px}
+  .ai-chip{font-size:13px;padding:10px 14px}
   .q{margin-top:48px}
   .q-en{display:none}
   .opts{grid-template-columns:repeat(2,1fr);gap:10px}
